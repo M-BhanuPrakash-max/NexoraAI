@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Understand SQL JOIN types with practical examples, sample tables, queries and expected outputs. Learn INNER, LEFT, RIGHT, FULL OUTER, CROSS and SELF JOINs."
+    />
+    <meta name="author" content="Nexora AI" />
+    <meta name="robots" content="index, follow" />
+    <title>
+      SQL JOIN Explained with Practical Examples: A Beginner's Guide | Nexora AI
+    </title>
+    <link
+      rel="canonical"
+      href="https://m-bhanuprakash-max.github.io/NexoraAI/articles/sql-joins-explained.html"
+    />
+    <meta
+      property="og:title"
+      content="SQL JOIN Explained with Practical Examples: A Beginner's Guide | Nexora AI"
+    />
+    <meta
+      property="og:description"
+      content="Learn INNER, LEFT, RIGHT, FULL OUTER, CROSS and SELF JOINs using sample tables, SQL queries and expected results."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="article:author" content="Nexora AI" />
+    <meta property="article:section" content="Programming & Databases" />
+    <meta
+      property="og:url"
+      content="https://m-bhanuprakash-max.github.io/NexoraAI/articles/sql-joins-explained.html"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="SQL JOIN Explained with Practical Examples | Nexora AI"
+    />
+    <meta
+      name="twitter:description"
+      content="A beginner-friendly SQL JOIN tutorial with sample data, six JOIN types, query outputs and practice exercises."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "SQL JOIN Explained with Practical Examples: A Beginner's Guide",
+        "description": "A practical SQL JOIN tutorial covering INNER, LEFT, RIGHT, FULL OUTER, CROSS and SELF JOINs with sample data, queries and expected outputs.",
+        "author": { "@type": "Organization", "name": "Nexora AI" },
+        "publisher": { "@type": "Organization", "name": "Nexora AI" },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://m-bhanuprakash-max.github.io/NexoraAI/articles/sql-joins-explained.html"
+        },
+        "articleSection": "Programming & Databases"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a JOIN in SQL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A SQL JOIN combines rows from two or more tables using a related-column condition or another join condition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between INNER JOIN and LEFT JOIN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "INNER JOIN returns only matching row combinations. LEFT JOIN returns every row from the left table and matching rows from the right table, using NULL for right-side columns when there is no match."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does MySQL support FULL OUTER JOIN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MySQL 8.4 does not provide a native FULL OUTER JOIN operator. A full-join result can be assembled with a LEFT JOIN and a right-only portion using UNION ALL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which SQL JOIN should beginners learn first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with INNER JOIN and LEFT JOIN. They establish matching and unmatched-row behavior and are widely used in practical queries."
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" href="../assets/favicon/favicon.png" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="reading-progress" id="reading-progress"></div>
+    <header class="article-header">
+      <div class="article-category">Programming &amp; Databases</div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">›</span>
+        <a href="../pages/more-articles.html">Articles</a
+        ><span aria-hidden="true">›</span>
+        <span aria-current="page">SQL JOIN Explained</span>
+      </nav>
+      <h1>SQL JOIN Explained with Practical Examples: A Beginner's Guide</h1>
+      <p class="article-intro">
+        SQL JOINs let you retrieve related information stored in separate
+        database tables. This beginner-friendly guide explains INNER, LEFT,
+        RIGHT, FULL OUTER, CROSS and SELF JOINs using consistent sample data,
+        runnable queries, expected results and practice questions.
+      </p>
+      <div class="article-meta">
+        <span>By Nexora AI</span><span>•</span><span>December 2026</span
+        ><span>•</span><span id="reading-time">Reading time</span>
+      </div>
+    </header>
+    <figure class="article-content-image">
+      <img
+        src="../assets/images/articles/sql-joins-explained/sql-joins-hero.png"
+        alt="Developer workstation displaying SQL JOIN queries and relational database tables on a laptop."
+        width="2752"
+        height="1536"
+        loading="eager"
+      />
+    </figure>
+    <main class="article-container">
+      <article>
+        <nav class="article-toc" aria-label="Table of contents">
+          <h2>Table of Contents</h2>
+          <ol>
+            <li>
+              <a href="#introduction">Introduction: What Is a SQL JOIN?</a>
+            </li>
+            <li>
+              <a href="#database-basics">Understand the Sample Database</a>
+            </li>
+            <li><a href="#inner-join">INNER JOIN</a></li>
+            <li><a href="#left-join">LEFT JOIN</a></li>
+            <li><a href="#right-join">RIGHT JOIN</a></li>
+            <li><a href="#full-outer-join">FULL OUTER JOIN</a></li>
+            <li><a href="#cross-join">CROSS JOIN</a></li>
+            <li><a href="#self-join">SELF JOIN</a></li>
+            <li><a href="#comparison">SQL JOIN Comparison</a></li>
+            <li><a href="#multiple-joins">Joining More Than Two Tables</a></li>
+            <li><a href="#mistakes">Common SQL JOIN Mistakes</a></li>
+            <li><a href="#practice">Practice Exercises with Answers</a></li>
+            <li>
+              <a href="#resources">Official Documentation and Resources</a>
+            </li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ol>
+        </nav>
+
+        <section id="introduction" class="article-section">
+          <h2>1. Introduction: What Is a SQL JOIN?</h2>
+          <p>
+            A <strong>SQL JOIN</strong> combines rows from two or more tables
+            using a related column or a condition. Relational databases often
+            store information in separate tables so that each table has a clear
+            responsibility. A JOIN lets a query bring related pieces of that
+            information together when you need to report or analyse them.
+          </p>
+          <p>
+            For example, a college database might store student details in a
+            <code>Students</code> table and course registrations in an
+            <code>Enrollments</code> table. The student name and course
+            registration are stored separately, but a report may need to show
+            which student enrolled in which course. A JOIN combines those
+            records using the student ID.
+          </p>
+          <h3>Why are JOINs useful?</h3>
+          <ul>
+            <li>Retrieve related information stored in separate tables.</li>
+            <li>
+              Build reports such as customers and their orders, students and
+              their registrations, or employees and their departments.
+            </li>
+            <li>
+              Find records that have no related record, such as students who
+              have not enrolled in a course.
+            </li>
+            <li>
+              Avoid storing repeated copies of the same descriptive information
+              in every transaction row.
+            </li>
+          </ul>
+          <p>
+            This guide focuses on six commonly taught JOIN types. The examples
+            use standard-looking SQL syntax and identify important database
+            differences. SQL dialects are not perfectly identical, so test a
+            query in the database system you use.
+          </p>
+        </section>
+
+        <section id="database-basics" class="article-section">
+          <h2>2. Understand the Sample Database</h2>
+          <p>
+            Before learning the JOIN types, understand the tables and the
+            relationship between them. We will use a small college database with
+            three tables: <code>Students</code>, <code>Courses</code> and
+            <code>Enrollments</code>.
+          </p>
+          <h3>Students table</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>student_id</th>
+                  <th>student_name</th>
+                  <th>city</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Asha</td>
+                  <td>Hyderabad</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Ravi</td>
+                  <td>Warangal</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Meera</td>
+                  <td>Hyderabad</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Arjun</td>
+                  <td>Karimnagar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Courses table</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>course_id</th>
+                  <th>course_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10</td>
+                  <td>SQL</td>
+                </tr>
+                <tr>
+                  <td>20</td>
+                  <td>Java</td>
+                </tr>
+                <tr>
+                  <td>30</td>
+                  <td>Python</td>
+                </tr>
+                <tr>
+                  <td>40</td>
+                  <td>Linux</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Enrollments table</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>enrollment_id</th>
+                  <th>student_id</th>
+                  <th>course_id</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>101</td>
+                  <td>1</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>102</td>
+                  <td>1</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>103</td>
+                  <td>2</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>104</td>
+                  <td>3</td>
+                  <td>30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="article-content-image">
+            <img
+              src="../assets/images/articles/sql-joins-explained/sql-database-relationship.png"
+              alt="Entity relationship diagram showing Students and Courses connected through the Enrollments table using primary and foreign keys."
+              width="2752"
+              height="1536"
+              loading="lazy"
+            />
+          </figure>
+          <p>
+            In this example, <code>Students.student_id</code> identifies each
+            student, while <code>Courses.course_id</code> identifies each
+            course. The <code>Enrollments</code> table connects the two: each
+            row records one student-course registration. A student can have
+            multiple enrollment rows, and a course can appear in multiple
+            enrollment rows.
+          </p>
+          <h3>Optional setup script</h3>
+          <p>
+            You can create and populate these tables in a practice database. The
+            script uses common MySQL/PostgreSQL-style data types; small syntax
+            changes may be needed for other database systems.
+          </p>
+          <pre><code>CREATE TABLE Students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50) NOT NULL,
+    city VARCHAR(50)
+);
+
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Enrollments (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT NOT NULL,
+    course_id INT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+INSERT INTO Students VALUES
+(1, 'Asha', 'Hyderabad'),
+(2, 'Ravi', 'Warangal'),
+(3, 'Meera', 'Hyderabad'),
+(4, 'Arjun', 'Karimnagar');
+
+INSERT INTO Courses VALUES
+(10, 'SQL'), (20, 'Java'), (30, 'Python'), (40, 'Linux');
+
+INSERT INTO Enrollments VALUES
+(101, 1, 10), (102, 1, 20),
+(103, 2, 10), (104, 3, 30);</code></pre>
+          <p>
+            <strong>Important:</strong> The examples below use these exact
+            records. Arjun has no enrollment, and Linux has no enrollment. This
+            makes it easier to see how outer joins preserve unmatched rows.
+          </p>
+        </section>
+
+        <section id="inner-join" class="article-section">
+          <h2>3. INNER JOIN</h2>
+          <p>
+            An <code>INNER JOIN</code> returns only rows where the join
+            condition matches in both tables. If a student has no matching
+            enrollment, that student is not included in this result.
+          </p>
+          <h3>Syntax</h3>
+          <pre><code>SELECT columns
+FROM table1
+INNER JOIN table2
+    ON table1.common_column = table2.common_column;</code></pre>
+          <h3>Practical example: Students and their enrollments</h3>
+          <pre><code>SELECT
+    s.student_id,
+    s.student_name,
+    e.course_id
+FROM Students AS s
+INNER JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+ORDER BY e.enrollment_id;</code></pre>
+          <h3>Expected output</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>student_id</th>
+                  <th>student_name</th>
+                  <th>course_id</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Asha</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>Asha</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Ravi</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Meera</td>
+                  <td>30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Asha appears twice because she has two matching enrollment records.
+            Arjun does not appear because there is no row for student ID 4 in
+            <code>Enrollments</code>. The query returns four row combinations,
+            not one row per student.
+          </p>
+          <h3>When should you use INNER JOIN?</h3>
+          <ul>
+            <li>
+              When you only need records with a relationship on both sides.
+            </li>
+            <li>When listing orders with their matching customers.</li>
+            <li>When reporting students who have at least one enrollment.</li>
+          </ul>
+          <p>
+            <strong>Remember:</strong> <code>JOIN</code> by itself commonly
+            means <code>INNER JOIN</code> in SQL. Writing
+            <code>INNER</code> explicitly can make the intention clearer to
+            beginners.
+          </p>
+        </section>
+
+        <section id="left-join" class="article-section">
+          <h2>4. LEFT JOIN (LEFT OUTER JOIN)</h2>
+          <p>
+            A <code>LEFT JOIN</code> returns every row from the left table and
+            the matching rows from the right table. If there is no match, the
+            right-table columns are returned as <code>NULL</code>.
+          </p>
+          <h3>Syntax</h3>
+          <pre><code>SELECT columns
+FROM left_table
+LEFT JOIN right_table
+    ON left_table.common_column = right_table.common_column;</code></pre>
+          <figure class="article-content-image">
+            <img
+              src="../assets/images/articles/sql-joins-explained/sql-multiple-table-joins.png"
+              alt="SQL multi-table JOIN diagram showing Students connected to Enrollments by student_id and Courses by course_id."
+              width="2752"
+              height="1536"
+              loading="lazy"
+            />
+          </figure>
+          <h3>
+            Practical example: Show every student, including students without an
+            enrollment
+          </h3>
+          <pre><code>SELECT
+    s.student_id,
+    s.student_name,
+    e.course_id
+FROM Students AS s
+LEFT JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+ORDER BY s.student_id, e.enrollment_id;</code></pre>
+          <h3>Expected output</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>student_id</th>
+                  <th>student_name</th>
+                  <th>course_id</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Asha</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>Asha</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Ravi</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Meera</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Arjun</td>
+                  <td>NULL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Arjun remains in the result because <code>Students</code> is the
+            left table. The columns from <code>Enrollments</code> are
+            <code>NULL</code> because no matching enrollment exists.
+          </p>
+          <h3>Find students who have not enrolled</h3>
+          <p>
+            A common pattern is to combine <code>LEFT JOIN</code> with an
+            <code>IS NULL</code> filter on a right-side column that cannot be
+            NULL for a real match, such as the enrollment primary key.
+          </p>
+          <pre><code>SELECT s.student_id, s.student_name
+FROM Students AS s
+LEFT JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+WHERE e.enrollment_id IS NULL;</code></pre>
+          <p>
+            Expected result: Arjun (student ID 4). Use a non-nullable key for
+            this test; checking a nullable descriptive column can incorrectly
+            classify a matched row as unmatched.
+          </p>
+          <h3>When should you use LEFT JOIN?</h3>
+          <ul>
+            <li>
+              When every row from the main table must appear in the result.
+            </li>
+            <li>
+              When finding customers with no orders or students with no
+              registrations.
+            </li>
+            <li>
+              When a report should show missing related information instead of
+              silently dropping the main record.
+            </li>
+          </ul>
+        </section>
+
+        <section id="right-join" class="article-section">
+          <h2>5. RIGHT JOIN (RIGHT OUTER JOIN)</h2>
+          <p>
+            A <code>RIGHT JOIN</code> returns every row from the right table and
+            matching rows from the left table. If there is no match, the
+            left-table columns are filled with <code>NULL</code>. It is the
+            reverse orientation of a LEFT JOIN.
+          </p>
+          <h3>Syntax</h3>
+          <pre><code>SELECT columns
+FROM left_table
+RIGHT JOIN right_table
+    ON left_table.common_column = right_table.common_column;</code></pre>
+          <h3>Practical example: Preserve every student on the right</h3>
+          <pre><code>SELECT
+    e.enrollment_id,
+    e.course_id,
+    s.student_id,
+    s.student_name
+FROM Enrollments AS e
+RIGHT JOIN Students AS s
+    ON e.student_id = s.student_id
+ORDER BY s.student_id, e.enrollment_id;</code></pre>
+          <h3>Expected output</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>enrollment_id</th>
+                  <th>course_id</th>
+                  <th>student_id</th>
+                  <th>student_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>101</td>
+                  <td>10</td>
+                  <td>1</td>
+                  <td>Asha</td>
+                </tr>
+                <tr>
+                  <td>102</td>
+                  <td>20</td>
+                  <td>1</td>
+                  <td>Asha</td>
+                </tr>
+                <tr>
+                  <td>103</td>
+                  <td>10</td>
+                  <td>2</td>
+                  <td>Ravi</td>
+                </tr>
+                <tr>
+                  <td>104</td>
+                  <td>30</td>
+                  <td>3</td>
+                  <td>Meera</td>
+                </tr>
+                <tr>
+                  <td>NULL</td>
+                  <td>NULL</td>
+                  <td>4</td>
+                  <td>Arjun</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            All students are preserved because <code>Students</code> is on the
+            right side. Arjun has no matching enrollment, so the columns from
+            <code>Enrollments</code> are NULL.
+          </p>
+          <h3>Can RIGHT JOIN be rewritten as LEFT JOIN?</h3>
+          <p>
+            Yes. Swap the table order and use LEFT JOIN. The following query
+            returns the same matching and unmatched student rows:
+          </p>
+          <pre><code>SELECT
+    e.enrollment_id,
+    e.course_id,
+    s.student_id,
+    s.student_name
+FROM Students AS s
+LEFT JOIN Enrollments AS e
+    ON e.student_id = s.student_id;</code></pre>
+          <p>
+            Many developers prefer LEFT JOIN because keeping the preserved table
+            on the left can make longer queries easier to read. MySQL's
+            reference documentation also recommends LEFT JOIN for portability in
+            place of RIGHT JOIN.
+            <a
+              href="https://dev.mysql.com/doc/refman/8.4/en/join.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MySQL JOIN documentation</a
+            >.
+          </p>
+        </section>
+
+        <section id="full-outer-join" class="article-section">
+          <h2>6. FULL OUTER JOIN</h2>
+          <p>
+            A <code>FULL OUTER JOIN</code> returns matching rows, unmatched rows
+            from the left table, and unmatched rows from the right table.
+            Missing columns on either side are filled with <code>NULL</code>.
+          </p>
+          <p>
+            To demonstrate unmatched records on both sides, use a small employee
+            and department example. The tables contain employees without a
+            department and a department that currently has no employee.
+          </p>
+          <h3>Sample Employees and Departments</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Employees: employee_id</th>
+                  <th>employee_name</th>
+                  <th>department_id</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Nina</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Omar</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Priya</td>
+                  <td>NULL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Departments: department_id</th>
+                  <th>department_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10</td>
+                  <td>Engineering</td>
+                </tr>
+                <tr>
+                  <td>20</td>
+                  <td>Analytics</td>
+                </tr>
+                <tr>
+                  <td>30</td>
+                  <td>Design</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Syntax and example</h3>
+          <pre><code>SELECT
+    e.employee_name,
+    d.department_name
+FROM Employees AS e
+FULL OUTER JOIN Departments AS d
+    ON e.department_id = d.department_id
+ORDER BY CASE WHEN e.employee_id IS NULL THEN 1 ELSE 0 END,
+         e.employee_id;</code></pre>
+          <h3>Expected output</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>employee_name</th>
+                  <th>department_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nina</td>
+                  <td>Engineering</td>
+                </tr>
+                <tr>
+                  <td>Omar</td>
+                  <td>Analytics</td>
+                </tr>
+                <tr>
+                  <td>Priya</td>
+                  <td>NULL</td>
+                </tr>
+                <tr>
+                  <td>NULL</td>
+                  <td>Design</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Priya is included even though she has no department. Design is
+            included even though no employee belongs to it. The matching rows
+            are returned once each.
+          </p>
+          <h3>Database compatibility: MySQL and FULL OUTER JOIN</h3>
+          <p>
+            Do not assume that every database supports the same JOIN syntax.
+            PostgreSQL supports FULL OUTER JOIN. MySQL 8.4's documented JOIN
+            syntax includes INNER, CROSS, LEFT and RIGHT joins, but does not
+            provide a native FULL OUTER JOIN operator. Check the documentation
+            for the database and version you use.
+          </p>
+          <p>
+            In MySQL, you can combine a LEFT JOIN with the right-only rows from
+            a RIGHT JOIN using <code>UNION ALL</code>. The second query filters
+            to rows that did not match on the left:
+          </p>
+          <pre><code>-- Matching rows and all rows from Employees
+SELECT e.employee_name, d.department_name
+FROM Employees AS e
+LEFT JOIN Departments AS d
+    ON e.department_id = d.department_id
+
+UNION ALL
+
+-- Only Departments rows that had no matching Employee
+SELECT e.employee_name, d.department_name
+FROM Employees AS e
+RIGHT JOIN Departments AS d
+    ON e.department_id = d.department_id
+WHERE e.employee_id IS NULL;</code></pre>
+          <p>
+            The second part uses <code>e.employee_id IS NULL</code>, where
+            <code>employee_id</code> is a primary key and therefore cannot be
+            NULL in a matched employee. <code>UNION ALL</code> keeps the first
+            result set and appends only right-only rows, avoiding unnecessary
+            duplicate elimination.
+          </p>
+        </section>
+
+        <section id="cross-join" class="article-section">
+          <h2>7. CROSS JOIN</h2>
+          <p>
+            A <code>CROSS JOIN</code> returns the Cartesian product of two
+            tables: every row from the first table is paired with every row from
+            the second table. There is no matching condition that filters
+            combinations.
+          </p>
+          <h3>Syntax</h3>
+          <pre><code>SELECT columns
+FROM table1
+CROSS JOIN table2;</code></pre>
+          <h3>Practical example: Every student paired with every course</h3>
+          <pre><code>SELECT
+    s.student_name,
+    c.course_name
+FROM Students AS s
+CROSS JOIN Courses AS c
+ORDER BY s.student_id, c.course_id;</code></pre>
+          <p>
+            There are four students and four courses, so the result contains 4 ×
+            4 = 16 combinations. The first few rows look like this:
+          </p>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>student_name</th>
+                  <th>course_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Asha</td>
+                  <td>SQL</td>
+                </tr>
+                <tr>
+                  <td>Asha</td>
+                  <td>Java</td>
+                </tr>
+                <tr>
+                  <td>Asha</td>
+                  <td>Python</td>
+                </tr>
+                <tr>
+                  <td>Asha</td>
+                  <td>Linux</td>
+                </tr>
+                <tr>
+                  <td>Ravi</td>
+                  <td>SQL</td>
+                </tr>
+                <tr>
+                  <td>…</td>
+                  <td>…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The ellipsis represents the remaining combinations, not a literal
+            output row.
+          </p>
+          <h3>When is CROSS JOIN useful?</h3>
+          <ul>
+            <li>
+              Generating every combination of sizes and colours for a product
+              matrix.
+            </li>
+            <li>Creating a calendar-and-category grid for reporting.</li>
+            <li>Building test combinations in a controlled dataset.</li>
+          </ul>
+          <p>
+            <strong>Warning:</strong> The result size grows multiplicatively. A
+            table with 1,000 rows crossed with a table containing 500 rows
+            produces 500,000 combinations. An accidental missing join condition
+            can create a very large result.
+          </p>
+        </section>
+
+        <section id="self-join" class="article-section">
+          <h2>8. SELF JOIN</h2>
+          <p>
+            A <code>SELF JOIN</code> joins a table to itself. It is useful when
+            rows in the same table are related, such as employees and their
+            managers, categories and parent categories, or records that refer to
+            another record in the same table.
+          </p>
+          <p>
+            SELF JOIN is not a separate JOIN keyword. It is a query pattern that
+            uses table aliases to refer to the same table in two roles.
+          </p>
+          <h3>Example: Employees and their managers</h3>
+          <p>
+            Assume an <code>Employees</code> table contains
+            <code>employee_id</code>, <code>employee_name</code> and
+            <code>manager_id</code>. The <code>manager_id</code> points to
+            another employee's <code>employee_id</code>. A top-level manager has
+            a NULL manager_id.
+          </p>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>employee_id</th>
+                  <th>employee_name</th>
+                  <th>manager_id</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Nina</td>
+                  <td>NULL</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Omar</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Priya</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Kiran</td>
+                  <td>2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code>SELECT
+    employee.employee_name AS employee,
+    manager.employee_name AS manager
+FROM Employees AS employee
+LEFT JOIN Employees AS manager
+    ON employee.manager_id = manager.employee_id
+ORDER BY employee.employee_id;</code></pre>
+          <h3>Expected output</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>employee</th>
+                  <th>manager</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nina</td>
+                  <td>NULL</td>
+                </tr>
+                <tr>
+                  <td>Omar</td>
+                  <td>Nina</td>
+                </tr>
+                <tr>
+                  <td>Priya</td>
+                  <td>Nina</td>
+                </tr>
+                <tr>
+                  <td>Kiran</td>
+                  <td>Omar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The first reference to <code>Employees</code> is given the alias
+            <code>employee</code>; the second is given the alias
+            <code>manager</code>. The LEFT JOIN keeps Nina even though she has
+            no manager recorded.
+          </p>
+        </section>
+
+        <section id="comparison" class="article-section">
+          <h2>9. SQL JOIN Comparison</h2>
+          <p>
+            Use this table as a quick reference after understanding the
+            examples.
+          </p>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>JOIN type</th>
+                  <th>What it returns</th>
+                  <th>Typical use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>INNER JOIN</td>
+                  <td>Only matching row combinations from both tables.</td>
+                  <td>Records that have a related record.</td>
+                </tr>
+                <tr>
+                  <td>LEFT JOIN</td>
+                  <td>
+                    All left-table rows plus matching right-table rows;
+                    unmatched right columns are NULL.
+                  </td>
+                  <td>
+                    Keep every main record, including those without a match.
+                  </td>
+                </tr>
+                <tr>
+                  <td>RIGHT JOIN</td>
+                  <td>
+                    All right-table rows plus matching left-table rows;
+                    unmatched left columns are NULL.
+                  </td>
+                  <td>Keep every row from the right-hand table.</td>
+                </tr>
+                <tr>
+                  <td>FULL OUTER JOIN</td>
+                  <td>
+                    All matched rows and all unmatched rows from both tables.
+                  </td>
+                  <td>
+                    Compare two sets and identify missing relationships on
+                    either side.
+                  </td>
+                </tr>
+                <tr>
+                  <td>CROSS JOIN</td>
+                  <td>Every possible pair of rows from the two tables.</td>
+                  <td>Generate combinations.</td>
+                </tr>
+                <tr>
+                  <td>SELF JOIN</td>
+                  <td>
+                    Rows from one table matched to other rows in that same
+                    table.
+                  </td>
+                  <td>Employee-manager or parent-child relationships.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>A simple way to choose</h3>
+          <ul>
+            <li>Need only matches? Start with <code>INNER JOIN</code>.</li>
+            <li>
+              Need every row from your main/left table? Use
+              <code>LEFT JOIN</code>.
+            </li>
+            <li>
+              Need every row from the right table? Use <code>RIGHT JOIN</code>,
+              or reverse the table order and use LEFT JOIN.
+            </li>
+            <li>
+              Need unmatched rows from both tables? Use
+              <code>FULL OUTER JOIN</code> where supported.
+            </li>
+            <li>Need all combinations? Use <code>CROSS JOIN</code>.</li>
+            <li>
+              Are the related records in the same table? Consider a
+              <code>SELF JOIN</code>.
+            </li>
+          </ul>
+        </section>
+
+        <section id="multiple-joins" class="article-section">
+          <h2>10. Joining More Than Two Tables</h2>
+          <p>
+            Real database questions often need information from three or more
+            tables. You can add another JOIN and specify the relationship for
+            each new table.
+          </p>
+          <figure class="article-content-image">
+            <img
+              src="../assets/images/articles/sql-joins-explained/sql-join-types-comparison.png"
+              alt="Venn diagram comparison of INNER JOIN, LEFT JOIN, RIGHT JOIN and FULL OUTER JOIN showing which table records each query preserves."
+              width="2752"
+              height="1536"
+              loading="lazy"
+            />
+          </figure>
+          <h3>
+            Example: Show each student and the course names they enrolled in
+          </h3>
+          <pre><code>SELECT
+    s.student_name,
+    c.course_name
+FROM Students AS s
+INNER JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+INNER JOIN Courses AS c
+    ON e.course_id = c.course_id
+ORDER BY s.student_id, e.enrollment_id;</code></pre>
+          <h3>Expected output</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>student_name</th>
+                  <th>course_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Asha</td>
+                  <td>SQL</td>
+                </tr>
+                <tr>
+                  <td>Asha</td>
+                  <td>Java</td>
+                </tr>
+                <tr>
+                  <td>Ravi</td>
+                  <td>SQL</td>
+                </tr>
+                <tr>
+                  <td>Meera</td>
+                  <td>Python</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The query starts with Students, joins Enrollments using
+            <code>student_id</code>, and then joins Courses using
+            <code>course_id</code>. Each ON condition describes the relationship
+            between the tables being connected. Use table aliases to keep column
+            references clear, especially when different tables contain columns
+            with the same name.
+          </p>
+        </section>
+
+        <section id="mistakes" class="article-section">
+          <h2>11. Common SQL JOIN Mistakes</h2>
+          <h3>1. Forgetting the join condition</h3>
+          <p>
+            An INNER JOIN without a condition can produce a Cartesian product in
+            many SQL systems. Check that the ON clause compares the intended
+            related columns.
+          </p>
+          <h3>2. Joining the wrong columns</h3>
+          <p>
+            Two columns having the same data type does not mean they represent
+            the same thing. Confirm the relationship from the schema, primary
+            keys and foreign keys before writing the query.
+          </p>
+          <h3>3. Being surprised by duplicate-looking rows</h3>
+          <p>
+            A JOIN returns a row for each matching combination. If one student
+            has three enrollment rows, that student's details appear three
+            times. This is expected one-to-many behavior, not automatically a
+            duplicate-data problem. Use aggregation or DISTINCT only when it
+            matches the question you are answering.
+          </p>
+          <h3>4. Turning a LEFT JOIN into an INNER JOIN unintentionally</h3>
+          <p>Consider this pattern:</p>
+          <pre><code>SELECT s.student_name, e.course_id
+FROM Students AS s
+LEFT JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+WHERE e.course_id = 10;</code></pre>
+          <p>
+            The WHERE condition rejects rows where <code>e.course_id</code> is
+            NULL, so students without an enrollment disappear. If the condition
+            should control which enrollment rows match while preserving all
+            students, put it in the ON clause:
+          </p>
+          <pre><code>SELECT s.student_name, e.course_id
+FROM Students AS s
+LEFT JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+   AND e.course_id = 10;</code></pre>
+          <p>
+            The ON clause determines matching for the join; the WHERE clause
+            filters the rows produced after the join. This distinction is
+            especially important for outer joins.
+          </p>
+          <h3>5. Using SELECT * in every query</h3>
+          <p>
+            <code>SELECT *</code> is convenient while exploring, but it can
+            return repeated key columns and unnecessary data. In reports and
+            application queries, list the columns you need and qualify ambiguous
+            names with table aliases.
+          </p>
+          <h3>6. Forgetting NULL behavior</h3>
+          <p>
+            Use <code>IS NULL</code> or <code>IS NOT NULL</code> to test for
+            NULL. An expression such as <code>column = NULL</code> does not test
+            for missing values in standard SQL.
+          </p>
+          <h3>7. Ignoring result size and performance</h3>
+          <p>
+            Check the number of rows each table can contain, ensure the join
+            columns are appropriate, and inspect the query plan when a query is
+            slow. Indexes on frequently joined key columns can help, but index
+            design depends on the database, query pattern and data distribution.
+          </p>
+        </section>
+
+        <section id="practice" class="article-section">
+          <h2>12. Practice Exercises with Answers</h2>
+          <p>
+            Use the sample tables from Section 2. Try each question before
+            opening its solution. The answers assume the same table and column
+            names used in this guide.
+          </p>
+          <h3>Exercise 1: List students with their course IDs</h3>
+          <p>
+            <strong>Task:</strong> Show the student name and course ID for
+            students who have an enrollment.
+          </p>
+          <details>
+            <summary>Show solution</summary>
+            <pre><code>SELECT s.student_name, e.course_id
+FROM Students AS s
+INNER JOIN Enrollments AS e
+    ON s.student_id = e.student_id;</code></pre>
+            <p>
+              Expected: Asha appears twice, Ravi once and Meera once. Arjun is
+              excluded.
+            </p>
+          </details>
+          <h3>Exercise 2: Find students without enrollments</h3>
+          <p>
+            <strong>Task:</strong> Return the student ID and name for students
+            who do not have any enrollment.
+          </p>
+          <details>
+            <summary>Show solution</summary>
+            <pre><code>SELECT s.student_id, s.student_name
+FROM Students AS s
+LEFT JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+WHERE e.enrollment_id IS NULL;</code></pre>
+            <p>Expected: Arjun, student ID 4.</p>
+          </details>
+          <h3>
+            Exercise 3: List every course, including courses with no enrollment
+          </h3>
+          <p>
+            <strong>Task:</strong> Show each course name and any matching
+            enrollment ID.
+          </p>
+          <details>
+            <summary>Show solution</summary>
+            <pre><code>SELECT c.course_name, e.enrollment_id
+FROM Courses AS c
+LEFT JOIN Enrollments AS e
+    ON c.course_id = e.course_id
+ORDER BY c.course_id, e.enrollment_id;</code></pre>
+            <p>
+              Expected: SQL appears twice, Java once, Python once and Linux
+              appears with a NULL enrollment ID.
+            </p>
+          </details>
+          <h3>Exercise 4: Generate every student-course combination</h3>
+          <p>
+            <strong>Task:</strong> Return every possible pair of student name
+            and course name.
+          </p>
+          <details>
+            <summary>Show solution</summary>
+            <pre><code>SELECT s.student_name, c.course_name
+FROM Students AS s
+CROSS JOIN Courses AS c;</code></pre>
+            <p>
+              Expected: 16 rows, because there are four students and four
+              courses.
+            </p>
+          </details>
+          <h3>Exercise 5: Show students and their course names</h3>
+          <p>
+            <strong>Task:</strong> Use all three tables to display student names
+            with the courses they enrolled in.
+          </p>
+          <details>
+            <summary>Show solution</summary>
+            <pre><code>SELECT s.student_name, c.course_name
+FROM Students AS s
+INNER JOIN Enrollments AS e
+    ON s.student_id = e.student_id
+INNER JOIN Courses AS c
+    ON e.course_id = c.course_id;</code></pre>
+            <p>Expected: Asha—SQL, Asha—Java, Ravi—SQL and Meera—Python.</p>
+          </details>
+          <h3>Exercise 6: Explain the difference</h3>
+          <p>
+            <strong>Task:</strong> What changes if Exercise 5 uses LEFT JOIN for
+            Students to Enrollments, and LEFT JOIN for Enrollments to Courses?
+          </p>
+          <details>
+            <summary>Show explanation</summary>
+            <p>
+              All students remain in the result, including Arjun. Since Arjun
+              has no enrollment, the enrollment and course columns are NULL. If
+              a matching enrollment refers to a missing course in a database
+              without enforced referential integrity, the course columns can
+              also be NULL.
+            </p>
+          </details>
+        </section>
+
+        <section id="resources" class="article-section">
+          <h2>13. Official Documentation and Further Reading</h2>
+          <p>
+            Use official database documentation to confirm syntax and behavior
+            for the database engine and version you are learning. The same JOIN
+            concept is widely shared, but syntax support and edge cases can
+            differ.
+          </p>
+          <ul>
+            <li>
+              <a
+                href="https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+                target="_blank"
+                rel="noopener noreferrer"
+                >PostgreSQL: Table Expressions and JOINs</a
+              >
+              — explains joined tables and the behavior of INNER, LEFT, RIGHT
+              and FULL joins.
+            </li>
+            <li>
+              <a
+                href="https://dev.mysql.com/doc/refman/8.4/en/join.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >MySQL 8.4 Reference Manual: JOIN Clause</a
+              >
+              — documents MySQL JOIN syntax, aliases, ON and USING conditions,
+              and outer-join behavior.
+            </li>
+            <li>
+              <a
+                href="https://www.sqlite.org/lang_select.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SQLite: SELECT</a
+              >
+              — describes SELECT processing, join operators, Cartesian products
+              and outer joins.
+            </li>
+            <li>
+              <a
+                href="https://www.postgresql.org/docs/current/tutorial-join.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >PostgreSQL: Joins Between Tables Tutorial</a
+              >
+              — a practical introduction to combining related table data.
+            </li>
+          </ul>
+          <p>
+            For a wider learning sequence, continue with Nexora AI's
+            <a href="complete-computer-science-roadmap.html"
+              >Complete Computer Science Roadmap</a
+            >
+            and
+            <a href="java-developer-roadmap.html">Java Developer Roadmap</a>. If
+            you are building a programming portfolio, see
+            <a href="10-github-projects-for-computer-science-students.html"
+              >10 GitHub Projects for Computer Science Students</a
+            >.
+          </p>
+        </section>
+
+        <section id="faq" class="article-section">
+          <h2>14. Frequently Asked Questions</h2>
+          <h3>What is a JOIN in SQL?</h3>
+          <p>
+            A JOIN combines rows from two or more tables using a related column
+            or another join condition. It lets you retrieve connected
+            information without storing every detail in one large table.
+          </p>
+          <h3>What is the difference between INNER JOIN and LEFT JOIN?</h3>
+          <p>
+            INNER JOIN returns only matching row combinations. LEFT JOIN keeps
+            every row from the left table and adds matching right-side data. If
+            no right-side row matches, its columns are NULL.
+          </p>
+          <h3>What is the difference between LEFT JOIN and RIGHT JOIN?</h3>
+          <p>
+            They preserve opposite sides of the join. LEFT JOIN keeps every row
+            from the left table; RIGHT JOIN keeps every row from the right
+            table. A RIGHT JOIN can generally be rewritten by swapping the table
+            order and using LEFT JOIN.
+          </p>
+          <h3>Does MySQL support FULL OUTER JOIN?</h3>
+          <p>
+            MySQL 8.4 does not document a native FULL OUTER JOIN operator. You
+            can combine a LEFT JOIN with a right-only result using UNION ALL.
+            Check the documentation for the exact database version you use.
+          </p>
+          <h3>Is CROSS JOIN the same as INNER JOIN?</h3>
+          <p>
+            No. CROSS JOIN intentionally returns every possible pair of rows.
+            INNER JOIN uses a matching condition and returns only row
+            combinations that satisfy it. Some database products have
+            syntax-specific behavior, so use explicit JOIN syntax and a clear
+            condition.
+          </p>
+          <h3>What is a SELF JOIN?</h3>
+          <p>
+            A SELF JOIN joins a table to itself using different aliases. It is
+            commonly used to represent relationships such as employee-to-manager
+            or category-to-parent within one table.
+          </p>
+          <h3>Why do JOIN queries return duplicate rows?</h3>
+          <p>
+            A row can match multiple rows in the other table. For example, one
+            student may have several enrollments, so the student appears once
+            for each matching enrollment. Check the relationship's cardinality
+            before removing rows with DISTINCT.
+          </p>
+          <h3>Which SQL JOIN should a beginner learn first?</h3>
+          <p>
+            Start with INNER JOIN and LEFT JOIN. Practise them using small
+            tables and inspect the output. Then learn RIGHT JOIN, FULL OUTER
+            JOIN, CROSS JOIN and SELF JOIN.
+          </p>
+          <h3>Do SQL JOINs work the same in MySQL, PostgreSQL and SQLite?</h3>
+          <p>
+            The main ideas are similar, but supported syntax and details can
+            vary by database and version. For example, MySQL 8.4 does not
+            provide native FULL OUTER JOIN syntax, while PostgreSQL documents
+            it. Always verify engine-specific behavior.
+          </p>
+          <h3>Do I need to learn JOINs for Java backend development?</h3>
+          <p>
+            Yes. Backend applications commonly read related data from relational
+            databases. Understanding JOINs helps when writing SQL, investigating
+            application data and understanding what an ORM-generated query needs
+            to retrieve.
+          </p>
+        </section>
+
+        <section id="conclusion" class="article-section">
+          <h2>15. Conclusion</h2>
+          <p>
+            SQL JOINs are essential for retrieving related information from
+            relational tables. Begin with INNER JOIN to understand matching
+            rows, then learn LEFT JOIN to preserve unmatched records. Add RIGHT
+            and FULL OUTER JOIN to understand how the preserved side changes,
+            CROSS JOIN for combinations, and SELF JOIN for relationships within
+            one table.
+          </p>
+          <p>
+            The most effective way to learn is to run each query against a small
+            database, predict the output before executing it, and explain why
+            every row appears. Practise the exercises, then apply JOINs in a
+            small project such as a student registration system or expense
+            tracker.
+          </p>
+          <p>
+            <strong>Next step:</strong> Create the three sample tables from this
+            guide and write each JOIN query without looking at the solution.
+            Then explore the
+            <a href="../pages/more-articles.html">Nexora AI article library</a>
+            for more programming and database learning guides.
+          </p>
+        </section>
+
+        <div class="article-share">
+          <span class="article-share-label">Share this article</span>
+          <button id="share-article" type="button">Share</button>
+          <button id="copy-article-link" type="button">Copy Link</button>
+        </div>
+        <div class="article-navigation-cta">
+          <h2>Strengthen Your SQL and Database Skills</h2>
+          <p>
+            Practise these JOIN queries with the sample tables, then apply
+            relational database concepts in a real programming project.
+          </p>
+          <a href="../pages/more-articles.html">Browse All Articles →</a>
+        </div>
+        <aside class="related-articles">
+          <h2>Continue Exploring Nexora AI</h2>
+          <p>
+            Continue building your computer science and developer skills with
+            these guides.
+          </p>
+          <div class="related-articles-grid">
+            <a
+              href="complete-computer-science-roadmap.html"
+              class="related-article-card"
+              ><h3>The Complete Computer Science Roadmap</h3>
+              <p>
+                Plan your programming, databases and computer science learning
+                progression.
+              </p></a
+            >
+            <a href="java-developer-roadmap.html" class="related-article-card"
+              ><h3>Java Developer Roadmap 2027</h3>
+              <p>
+                Learn how SQL and databases fit into Java backend development.
+              </p></a
+            >
+            <a
+              href="10-github-projects-for-computer-science-students.html"
+              class="related-article-card"
+              ><h3>10 GitHub Projects for Computer Science Students</h3>
+              <p>
+                Practise development workflows and build portfolio projects.
+              </p></a
+            >
+          </div>
+        </aside>
+      </article>
+    </main>
+    <footer><p>© 2026 Nexora AI. All Rights Reserved.</p></footer>
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+    <script src="../js/script.js"></script>
+  </body>
+</html>
